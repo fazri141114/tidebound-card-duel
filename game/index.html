@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound — Duel of the Four Currents</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="embers" width="1280" height="800" aria-hidden="true"></canvas>
+
+  <section id="title-screen" class="screen">
+    <div class="title-kicker">A DUEL OF THE FOUR CURRENTS</div>
+    <h1 class="game-title">TIDE<span>BOUND</span></h1>
+    <p class="title-sub">Outplay the Warden across three lanes. Chain one element for combos,
+      counter his current to break his guard, and drain his 20 life before he drains yours.</p>
+    <div class="element-legend" id="title-legend"></div>
+    <div class="title-cards" id="title-cards"></div>
+    <button id="start-btn" class="big-btn">⚔&nbsp; Begin the Duel</button>
+    <div class="title-help">Click a card, then a lane &nbsp;·&nbsp; Keys 1–5 select, Q/W/E play to a lane, Space ends turn, M mutes</div>
+  </section>
+
+  <section id="table-screen" class="screen hidden">
+    <header id="hud">
+      <div class="duelist foe">
+        <div class="portrait foe-face">♆</div>
+        <div>
+          <div class="duelist-name">THE WARDEN</div>
+          <div class="life-bar"><div id="foe-life-fill"></div><span id="foe-life-text">20</span></div>
+        </div>
+        <div class="shield-chip" id="foe-shield">🛡 0</div>
+      </div>
+      <div id="round-banner">
+        <div id="round-label">ROUND 1</div>
+        <div id="intent-label">Warden intent: —</div>
+      </div>
+      <div class="duelist hero">
+        <div class="shield-chip" id="hero-shield">🛡 0</div>
+        <div>
+          <div class="duelist-name">YOU · TIDEBOUND</div>
+          <div class="life-bar hero-bar"><div id="hero-life-fill"></div><span id="hero-life-text">20</span></div>
+        </div>
+        <div class="portrait hero-face">☸</div>
+      </div>
+    </header>
+
+    <div id="lanes"></div>
+
+    <div id="message-line">Your move — pick a card.</div>
+
+    <footer id="hand-row">
+      <div id="energy-orb" title="Energy"><span id="energy-text">3</span><small>ENERGY</small></div>
+      <div id="hand"></div>
+      <div id="turn-controls">
+        <div id="deck-counts">Deck 14 · Discard 0</div>
+        <button id="end-turn-btn" class="big-btn small">End Turn ⏵</button>
+        <button id="mute-btn" class="ghost-btn">🔊 Sound</button>
+      </div>
+    </footer>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <div id="end-kicker">THE CURRENT SETTLES</div>
+    <h1 id="end-title">VICTORY</h1>
+    <p id="end-sub"></p>
+    <div id="end-stats"></div>
+    <button id="again-btn" class="big-btn">↻&nbsp; Duel Again</button>
+  </section>
+
+  <div id="floaters" aria-hidden="true"></div>
+</main>
+<script src="src/cards.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
